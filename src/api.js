@@ -47,4 +47,39 @@ export async function translate({
   return handle(response);
 }
 
+// ---- Document mode ---------------------------------------------------------
+
+export async function translateDocument({ file, targetLanguage, style, protectTerms }) {
+  const form = new FormData();
+  form.append("file", file);
+  form.append("target_language", targetLanguage);
+  form.append("style", style);
+  form.append("protect_terms", protectTerms ? "true" : "false");
+
+  const response = await fetch(`${API_BASE_URL}/api/document/translate`, {
+    method: "POST",
+    body: form,
+  });
+  return handle(response);
+}
+
+export async function downloadDocument({ workingDocx, filename, segments }) {
+  const response = await fetch(`${API_BASE_URL}/api/document/download`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ working_docx: workingDocx, filename, segments }),
+  });
+  if (!response.ok) {
+    let message = `Download failed (HTTP ${response.status}).`;
+    try {
+      const body = await response.json();
+      if (body?.detail) message = body.detail;
+    } catch {
+      /* keep default */
+    }
+    throw new Error(message);
+  }
+  return response.blob();
+}
+
 export { API_BASE_URL };

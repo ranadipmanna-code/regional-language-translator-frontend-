@@ -288,3 +288,52 @@ body {
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .app-footer { text-align: center; margin-top: 30px; color: var(--ink-soft); font-size: 0.82rem; }
+
+/* ===================== DOCUMENT MODE ===================== */
+.doc-main { display: flex; flex-direction: column; gap: 20px; }
+.doc-controls { }
+
+.dropzone {
+  border: 2px dashed var(--border); border-radius: 14px;
+  padding: 34px 20px; text-align: center; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: #fbfdfd; transition: border-color 0.15s, background 0.15s;
+  margin-bottom: 18px;
+}
+.dropzone:hover { border-color: var(--teal); background: var(--teal-soft); }
+.dropzone-filled { border-style: solid; border-color: var(--teal); background: var(--teal-soft); }
+.dz-icon { font-size: 1.8rem; }
+.dropzone strong { font-size: 0.98rem; color: var(--teal-dark); }
+.dz-sub { font-size: 0.82rem; color: var(--ink-soft); }
+
+.doc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 640px) { .doc-row { grid-template-columns: 1fr; } }
+.doc-field { display: flex; flex-direction: column; }
+.doc-field .field { margin-bottom: 0; }
+
+.doc-hint {
+  display: flex; align-items: center; gap: 8px;
+  margin: 12px 0 0; font-size: 0.85rem; color: var(--ink-soft);
+}
+
+.doc-editor-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.doc-dl { width: auto; padding: 10px 20px; }
+
+.segments { display: flex; flex-direction: column; gap: 14px; max-height: 70vh; overflow-y: auto; padding-right: 6px; }
+.segment {
+  border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px;
+  background: #fbfdfd;
+}
+.segment-original {
+  font-size: 0.82rem; color: var(--ink-soft);
+  padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed var(--border);
+}
+.segment-input {
+  width: 100%; border: 1px solid var(--border); border-radius: 9px;
+  padding: 9px 11px; font-size: 0.98rem; font-family: inherit; color: var(--ink);
+  background: #fff; resize: vertical; line-height: 1.5;
+}
+.segment-input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
