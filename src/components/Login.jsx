@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Logo from "./Logo.jsx";
 
 // Soft front-door gate. This is a visual/UX login, not hardened security:
 // the access code is checked client-side. Swap for real auth (per-user
@@ -35,7 +36,7 @@ export default function Login({ onEnter }) {
 
       <form className="login-card" onSubmit={submit}>
         <div className="login-brand">
-          <span className="login-mark">अ</span>
+          <Logo size={44} radius={12} />
           <span className="login-brand-name">Anudip</span>
         </div>
 
