@@ -3,6 +3,7 @@ import { fetchConfig } from "../api.js";
 import TextMode from "./TextMode.jsx";
 import DocumentMode from "./DocumentMode.jsx";
 import Logo from "./Logo.jsx";
+import FloatingShapes from "./FloatingShapes.jsx";
 
 const FALLBACK = {
   languages: [
@@ -32,6 +33,7 @@ export default function Translator({ user, onLogout }) {
 
   return (
     <div className="app">
+      <FloatingShapes variant="light" fixed />
       <header className="topbar">
         <div className="brand">
           <Logo size={44} />

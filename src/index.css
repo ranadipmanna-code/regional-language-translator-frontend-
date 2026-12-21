@@ -493,3 +493,55 @@ body { background: var(--bg-grad); background-attachment: fixed; }
   color: var(--teal-deep);
   line-height: 1.55;
 }
+
+/* ===================== FLOATING BACKGROUND SHAPES ===================== */
+.fshapes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+/* App layer: fixed full-viewport, sits behind the content column
+   (negative z keeps it above the body gradient but behind all content,
+   so the sticky header and inputs stay fully interactive). */
+.app-shapes { position: fixed; z-index: -1; }
+
+.fshape {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  will-change: transform;
+  animation: shapeIn 1.2s ease forwards;
+}
+.fshape svg { width: 100%; height: 100%; display: block; }
+
+/* tint + base opacity per variant */
+.fshapes--dark  .fshape { color: #ffffff; }
+.fshapes--light .fshape { color: #5b4fe3; }
+
+@keyframes shapeIn { to { opacity: var(--op, 0.14); } }
+
+/* positions / sizes / drift timing (center is left for the content) */
+.fs-1  { top: 12%; left: 7%;  width: 56px; --op: .16; animation: shapeIn 1.2s ease forwards, driftA 22s ease-in-out infinite; }
+.fs-2  { top: 68%; left: 12%; width: 50px; --op: .18; animation: shapeIn 1.2s .1s ease forwards, driftB 26s ease-in-out -4s infinite; }
+.fs-3  { top: 20%; left: 84%; width: 52px; --op: .15; animation: shapeIn 1.2s .15s ease forwards, driftC 24s ease-in-out -8s infinite; }
+.fs-4  { top: 74%; left: 82%; width: 60px; --op: .14; animation: shapeIn 1.2s .2s ease forwards, driftA 28s ease-in-out -6s infinite; }
+.fs-5  { top: 42%; left: 46%; width: 130px; --op: .08; animation: shapeIn 1.4s .1s ease forwards, driftD 34s ease-in-out -10s infinite; }
+.fs-6  { top: 15%; left: 55%; width: 32px; --op: .20; animation: shapeIn 1.2s .25s ease forwards, driftB 18s ease-in-out -3s infinite; }
+.fs-7  { top: 83%; left: 46%; width: 42px; --op: .13; animation: shapeIn 1.2s .3s ease forwards, driftC 23s ease-in-out -7s infinite; }
+.fs-8  { top: 33%; left: 22%; width: 38px; --op: .16; animation: shapeIn 1.2s .2s ease forwards, driftA 20s ease-in-out -5s infinite; }
+.fs-9  { top: 57%; left: 70%; width: 50px; --op: .18; animation: shapeIn 1.2s .15s ease forwards, driftD 30s ease-in-out -12s infinite; }
+.fs-10 { top: 28%; left: 63%; width: 46px; --op: .17; animation: shapeIn 1.2s .3s ease forwards, driftB 27s ease-in-out -9s infinite; }
+.fs-11 { top: 63%; left: 28%; width: 42px; --op: .15; animation: shapeIn 1.2s .25s ease forwards, driftC 21s ease-in-out -2s infinite; }
+.fs-12 { top: 9%;  left: 32%; width: 28px; --op: .16; animation: shapeIn 1.2s .35s ease forwards, driftA 19s ease-in-out -6s infinite; }
+
+/* light variant is over a pale bg, so keep shapes fainter */
+.fshapes--light .fs-1,.fshapes--light .fs-2,.fshapes--light .fs-3,.fshapes--light .fs-4,
+.fshapes--light .fs-6,.fshapes--light .fs-8,.fshapes--light .fs-9,.fshapes--light .fs-10,
+.fshapes--light .fs-11,.fshapes--light .fs-12 { --op: .10; }
+.fshapes--light .fs-5 { --op: .06; }
+.fshapes--light .fs-7 { --op: .09; }
+
+@keyframes driftA { 0%,100% { transform: translate(0,0) rotate(0); } 50% { transform: translate(24px,-28px) rotate(8deg); } }
+@keyframes driftB { 0%,100% { transform: translate(0,0) rotate(0); } 50% { transform: translate(-26px,20px) rotate(-10deg); } }
+@keyframes driftC { 0%,100% { transform: translate(0,0) rotate(0); } 50% { transform: translate(18px,26px) rotate(6deg); } }
+@keyframes driftD { 0%,100% { transform: translate(0,0) rotate(0) scale(1); } 50% { transform: translate(-20px,-18px) rotate(-6deg) scale(1.06); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fshape { animation: shapeIn 0.6s ease forwards !important; }
+}

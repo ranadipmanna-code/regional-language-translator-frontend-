@@ -1,4 +1,6 @@
 import { useState } from "react";
+import Logo from "./Logo.jsx";
+import FloatingShapes from "./FloatingShapes.jsx";
 
 // Soft front-door gate. This is a visual/UX login, not hardened security:
 // the access code is checked client-side. Swap for real auth (per-user
@@ -31,11 +33,12 @@ export default function Login({ onEnter }) {
         <span className="blob blob-2" />
         <span className="blob blob-3" />
         <span className="grid-overlay" />
+        <FloatingShapes variant="dark" />
       </div>
 
       <form className="login-card" onSubmit={submit}>
         <div className="login-brand">
-          <span className="login-mark">अ</span>
+          <Logo size={44} radius={12} />
           <span className="login-brand-name">Anudip</span>
         </div>
 

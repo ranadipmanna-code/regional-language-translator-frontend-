@@ -115,11 +115,15 @@ export default function DocumentMode({ config }) {
           ) : (
             <>
               <span className="dz-icon">⬆️</span>
-              <strong>Drop your DOCX or PDF here</strong>
-              <span className="dz-sub">or click to browse · DOCX keeps your exact template</span>
+              <strong>Drop your Word or PDF file here</strong>
+              <span className="dz-sub">or click to browse</span>
             </>
           )}
         </div>
+        <p className="dz-note">
+          💡 <strong>Word (.docx) is best</strong> — it keeps your exact formatting, bold, and images.
+          PDFs are reconstructed automatically, but fidelity can vary.
+        </p>
 
         <div className="doc-row">
           <div className="doc-field">
@@ -147,7 +151,7 @@ export default function DocumentMode({ config }) {
           {loading ? "Translating document…" : "Translate document"}
         </button>
         {loading && (
-          <p className="doc-hint"><span className="spinner" /> Translating each paragraph — a longer document can take up to a minute.</p>
+          <p className="doc-hint"><span className="spinner" /> Translating in batches — this is usually quick. (First request may take ~50s if the server was asleep.)</p>
         )}
         {error && <div className="error-banner">{error}</div>}
       </section>
