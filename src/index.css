@@ -545,3 +545,136 @@ body { background: var(--bg-grad); background-attachment: fixed; }
 @media (prefers-reduced-motion: reduce) {
   .fshape { animation: shapeIn 0.6s ease forwards !important; }
 }
+
+/* ===================== LOGIN LANDING (v3) ===================== */
+/* layered depth highlight over the animated gradient */
+.login-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(1000px 620px at 12% 6%, rgba(159,140,255,0.34), transparent 55%),
+    radial-gradient(900px 640px at 90% 94%, rgba(16,11,48,0.5), transparent 55%);
+  box-shadow: inset 0 0 220px rgba(10,7,36,0.45);
+}
+
+.login-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1060px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 60px;
+  align-items: center;
+  animation: cardIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---- hero (left) ---- */
+.login-hero { color: #fff; }
+.login-badge {
+  margin-left: 6px;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 4px 9px; border-radius: 999px;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.22);
+  color: rgba(255,255,255,0.9);
+}
+.hero-title {
+  margin: 22px 0 14px;
+  font-size: 2.6rem; line-height: 1.12; letter-spacing: -0.02em;
+  font-weight: 800;
+}
+.hero-accent {
+  background: linear-gradient(90deg, #d7ccff, #9b8cff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-sub {
+  margin: 0 0 26px; max-width: 460px;
+  font-size: 1.02rem; line-height: 1.6;
+  color: rgba(255,255,255,0.82);
+}
+.hero-feats { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 14px; }
+.hero-feat { display: flex; gap: 13px; align-items: flex-start; }
+.hero-feat-icon {
+  flex: 0 0 auto; width: 38px; height: 38px;
+  display: grid; place-items: center; border-radius: 11px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #e9e4ff;
+}
+.hero-feat-icon svg { width: 20px; height: 20px; }
+.hero-feat-text { display: flex; flex-direction: column; gap: 2px; }
+.hero-feat-text strong { font-size: 0.96rem; font-weight: 700; }
+.hero-feat-text span { font-size: 0.86rem; color: rgba(255,255,255,0.7); line-height: 1.45; }
+
+.hero-langs { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.hero-langs-label {
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.6px;
+  color: rgba(255,255,255,0.55); margin-right: 2px;
+}
+.lang-chip {
+  font-size: 0.83rem; font-weight: 600;
+  padding: 6px 13px; border-radius: 999px;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+}
+.lang-chip--soft { background: transparent; color: rgba(255,255,255,0.7); }
+
+/* ---- card (right) ---- */
+.login-card { margin: 0; animation: none; } /* shell handles entrance */
+.login-card::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit;
+  padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0) 45%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.login-card-head { margin-bottom: 20px; }
+.login-card-title { margin: 0 0 4px; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; }
+.login-card-sub { margin: 0; font-size: 0.92rem; color: rgba(255,255,255,0.72); }
+
+/* ---- responsive ---- */
+@media (max-width: 900px) {
+  .login-shell { grid-template-columns: 1fr; gap: 30px; max-width: 460px; }
+  .login-hero { text-align: left; }
+  .hero-title { font-size: 2.1rem; }
+  .hero-feats { gap: 11px; }
+}
+@media (max-width: 560px) {
+  .hero-title { font-size: 1.8rem; }
+  .hero-sub { font-size: 0.95rem; margin-bottom: 20px; }
+  .hero-feat-text span { display: none; }   /* keep titles, drop descriptions on small screens */
+  .hero-feats { margin-bottom: 20px; }
+}
+
+/* ===================== APP SHELL DEPTH ===================== */
+.app-sub {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: 2px 2px 18px;
+}
+.app-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 0.8rem; font-weight: 600; color: var(--teal-dark);
+  padding: 7px 13px; border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--teal-soft);
+  box-shadow: 0 2px 8px rgba(34,31,69,0.05);
+}
+.app-chip svg { width: 15px; height: 15px; }
+.app-chip-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+
+.app-footer-rich {
+  margin-top: 34px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 18px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 24px rgba(34,31,69,0.05);
+}
+.app-footer-rich .foot-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--teal-dark); }
+.app-footer-rich .foot-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.82rem; color: var(--ink-soft); }
+.app-footer-rich .foot-meta span { white-space: nowrap; }
+.app-footer-rich .foot-dot { color: var(--teal); }

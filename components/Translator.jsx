@@ -52,6 +52,13 @@ export default function Translator({ user, onLogout }) {
         </div>
       </header>
 
+      <div className="app-sub">
+        <span className="app-chip"><span className="app-chip-dot" /> Formatting preserved</span>
+        <span className="app-chip"><span className="app-chip-dot" /> Word &amp; PDF</span>
+        <span className="app-chip"><span className="app-chip-dot" /> Context-aware tone</span>
+        <span className="app-chip"><span className="app-chip-dot" /> বাংলা · ಕನ್ನಡ</span>
+      </div>
+
       <div className="mode-strip" role="tablist">
         <button
           type="button"
@@ -88,8 +95,15 @@ export default function Translator({ user, onLogout }) {
         </p>
       </section>
 
-      <footer className="app-footer">
-        Powered by Sarvam AI · Kannada &amp; Bengali · built for Anudip Foundation
+      <footer className="app-footer-rich">
+        <span className="foot-brand"><Logo size={28} radius={8} /> Regional Language AI Translator</span>
+        <span className="foot-meta">
+          <span>Powered by Sarvam AI</span>
+          <span className="foot-dot">·</span>
+          <span>বাংলা · ಕನ್ನಡ</span>
+          <span className="foot-dot">·</span>
+          <span>Built for Anudip Foundation · L&amp;D</span>
+        </span>
       </footer>
     </div>
   );
