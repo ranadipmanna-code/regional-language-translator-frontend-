@@ -16,9 +16,9 @@ export default function DocumentMode({ config }) {
 
   const pickFile = (f) => {
     if (!f) return;
-    const ok = /\.(docx|pdf)$/i.test(f.name);
+    const ok = /\.(pptx|docx|pdf)$/i.test(f.name);
     if (!ok) {
-      setError("Please choose a .docx or .pdf file.");
+      setError("Please choose a .pptx, .docx or .pdf file.");
       return;
     }
     setError("");
@@ -71,10 +71,11 @@ export default function DocumentMode({ config }) {
         segments: result.segments,
       });
       const stem = (result.filename || "document").replace(/\.[^.]+$/, "");
+      const ext = result.kind === "pptx" ? "pptx" : "docx";
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${stem}-translated.docx`;
+      a.download = `${stem}-translated.${ext}`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -102,7 +103,7 @@ export default function DocumentMode({ config }) {
           <input
             ref={fileRef}
             type="file"
-            accept=".docx,.pdf"
+            accept=".pptx,.docx,.pdf"
             hidden
             onChange={(e) => pickFile(e.target.files?.[0])}
           />
@@ -115,14 +116,15 @@ export default function DocumentMode({ config }) {
           ) : (
             <>
               <span className="dz-icon">⬆️</span>
-              <strong>Drop your Word or PDF file here</strong>
+              <strong>Drop your PowerPoint, Word or PDF file here</strong>
               <span className="dz-sub">or click to browse</span>
             </>
           )}
         </div>
         <p className="dz-note">
-          💡 <strong>Word (.docx) is best</strong> — it keeps your exact formatting, bold, and images.
-          PDFs are reconstructed automatically, but fidelity can vary.
+          💡 <strong>Use PowerPoint (.pptx) for slide decks and Word (.docx) for documents</strong> —
+          they keep your exact layout, images, bold and formatting. PDFs are reconstructed
+          automatically, so a PDF of a slide deck will not keep its design — upload the .pptx instead.
         </p>
 
         <div className="doc-row">
@@ -164,11 +166,15 @@ export default function DocumentMode({ config }) {
               <h2 className="panel-title" style={{ margin: 0 }}>Review &amp; edit — {langLabel}</h2>
               <span className="result-meta">
                 {result.segment_count} segments · {result.characters} characters
-                {result.kind === "pdf" ? " · PDF converted to editable DOCX" : " · same template preserved"}
+                {result.kind === "pdf"
+                  ? " · PDF converted to editable DOCX"
+                  : result.kind === "pptx"
+                  ? " · slides & layout preserved"
+                  : " · same template preserved"}
               </span>
             </div>
             <button type="button" className="btn-primary doc-dl" disabled={downloading} onClick={handleDownload}>
-              {downloading ? "Preparing…" : "Download .docx"}
+              {downloading ? "Preparing…" : result.kind === "pptx" ? "Download .pptx" : "Download .docx"}
             </button>
           </div>
 
